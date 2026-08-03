@@ -1,0 +1,25 @@
+---
+description: Rules for assessment data and scoring logic
+globs: src/{data,lib,types}/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Data & scoring
+
+Category keys cố định: `CP_TN`, `CP_XH`, `CA`, `SV`, `SC`, `SO`.
+
+| Area | Location |
+|------|----------|
+| Questions / sections | `src/data/index.ts` |
+| Subject lab content | `src/data/subjectLab.ts` |
+| University guide | `src/data/universityGuide.ts` |
+| Score calculation | `src/lib/scoring.ts` |
+| Subject matching | `src/lib/subjectMatch.ts` |
+| Shared types | `src/types/index.ts` |
+
+## Rules
+
+- Thêm/sửa câu hỏi ở `data`, không nhét vào page components
+- Mọi thay đổi công thức điểm phải giữ output shape tương thích `ResultsPage` / charts
+- Export data qua barrel `src/data/index.ts` khi pattern hiện có đã làm vậy
+- Giữ pure functions trong `lib/` (input → output, không side-effect UI)

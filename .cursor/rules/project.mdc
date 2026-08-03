@@ -1,0 +1,29 @@
+---
+description: Core project context for Lựa chọn thông minh
+alwaysApply: true
+---
+
+# Project
+
+SPA tự đánh giá cho học sinh lớp 9 VN. Client-only: Vite + React 19 + TS + Tailwind 4 + React Router 7 + Radix + Recharts.
+
+## Do
+
+- Import với alias `@/` (ví dụ `@/lib/utils`, `@/pages/HomePage`)
+- Copy UI bằng tiếng Việt; identifiers/code bằng English
+- Đặt route mới trong `src/App.tsx` với `createBrowserRouter`
+- Đặt data tĩnh vào `src/data/`; logic scoring/match vào `src/lib/`
+- Dùng `cn()` từ `@/lib/utils` để merge Tailwind classes
+
+## Don't
+
+- Đừng thêm backend, auth, hoặc API client trừ khi được yêu cầu rõ
+- Đừng hardcode câu hỏi / ngành / điểm số trong components — dùng `src/data` + `src/lib`
+- Đừng đổi `CategoryKey` (`CP_TN` | `CP_XH` | `CA` | `SV` | `SC` | `SO`) mà không cập nhật `types`, `data`, và `lib/scoring.ts`
+- Đừng tạo abstraction mới nếu một file/component hiện có đủ dùng
+
+## Verify
+
+```bash
+npm run build
+```

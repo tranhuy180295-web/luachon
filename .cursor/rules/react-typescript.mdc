@@ -1,0 +1,30 @@
+---
+description: React and TypeScript patterns for this codebase
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# React / TypeScript
+
+- Functional components; default export cho pages, named export khi reuse rõ ràng
+- Shared types ở `@/types` — đừng nhân đôi interface trong page
+- UI primitives tái sử dụng: `@/components/ui/*` (Radix-based)
+- Feature blocks: `@/components/subject-lab/*`
+- Prefer controlled state local; không thêm global store trừ khi cần cross-page thật sự
+- Props: kiểu rõ ràng; tránh `any`
+- Icons: `lucide-react`
+
+```tsx
+// ✅ GOOD
+import { cn } from "@/lib/utils";
+import type { CategoryScores } from "@/types";
+
+export function ScoreBar({ scores, className }: { scores: CategoryScores; className?: string }) {
+  return <div className={cn("space-y-2", className)} />;
+}
+```
+
+```tsx
+// ❌ BAD — hardcode category keys / inline data trong UI
+const scores = { math: 10 }; // dùng CategoryKey + data từ @/data và @/lib
+```
